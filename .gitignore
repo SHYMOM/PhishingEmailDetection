@@ -11,11 +11,11 @@ __pycache__/
 .ruff_cache/
 .ipynb_checkpoints/
 
-# Raw corpora (>100 MB GitHub limits, third-party datasets, nested PhishFuzzer repo)
+# Raw corpora (>100 MB GitHub limits, third-party sources, nested PhishFuzzer repo)
 data/raw/
 
-# Processed email bodies & generated phishing payloads (dual-use containment; see Ethics)
-data/processed/
+# Early 4-sample pilot scratch log (clean dataset lives in data/processed/balanced_corpus.csv & *_paired.json)
+data/processed/llm_rewrites_ornith.json
 
 # Local NLTK download cache (rebuilt automatically via `python scripts/download_assets.py`)
 models/nltk_data/

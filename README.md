@@ -20,6 +20,25 @@ To disentangle **authorship** (`Human` vs. `LLM`) from **malicious intent** (`Be
 
 Every email is stripped of MIME headers/HTML, masked (`[URL]`, `[EMAIL]`, `[YEAR]`), deduplicated across sources (`178` exact + `269` near-duplicates removed in Nazario alone), and converted into **525 features**: `25` stylometric/readability/POS/VADER features + `300` word TF-IDF n-grams + `200` character TF-IDF n-grams.
 
+### Using the Cleaned Dataset Directly
+
+The cleaned, balanced corpus is included directly in [`data/processed/`](data/processed/) (`14.45 MB` total) alongside precomputed `25`-feature stylometry and the `400` paired Ornith 1.5 9B rewrites:
+
+| File | Shape / Count | Description |
+| :--- | :---: | :--- |
+| [`data/processed/balanced_corpus.csv`](data/processed/balanced_corpus.csv) | `(8000, 15)` | Cleaned & masked 4-cell corpus (`id`, `seed_id`, `seed_no`, `text`, `subject`, `cell`, `cell_id`, `author_type`, `intent`, `generator`, `source`, `year`, `is_paired`, `length_type`, `entity_type`) |
+| [`data/processed/stylo_features.npy`](data/processed/stylo_features.npy) | `(8000, 25)` | Precomputed numeric stylometric, readability, POS, and VADER feature matrix |
+| [`data/processed/llm_rewrites_ornith_paired.json`](data/processed/llm_rewrites_ornith_paired.json) | `400` records | Clean paired local **Ornith 1.5 9B** rewrites (`200` benign + `200` phishing) |
+
+```python
+import numpy as np
+import pandas as pd
+
+df = pd.read_csv("data/processed/balanced_corpus.csv")
+X_stylo = np.load("data/processed/stylo_features.npy")
+print(df["cell"].value_counts())  # 2,000 emails per cell
+```
+
 ---
 
 ## 2. Visual Results Showcase
@@ -218,6 +237,7 @@ PhishingEmailDetection/
 │   ├── checkpoints/                   # Pre-trained `.joblib` & native XGBoost/LightGBM bundles + manifest
 │   └── prompts/                       # Generation prompt configuration
 ├── data/
+│   ├── processed/                     # Cleaned 8,000-email corpus CSV, 25-feature `.npy`, & Ornith rewrites
 │   └── splits/                        # Fixed 5-fold grouped cross-validation split files (`split_fold_0..4.json`)
 ├── outputs/
 │   ├── figures/                       # Publication 300-DPI figures (`figure1..5_*.png`)
@@ -230,22 +250,22 @@ PhishingEmailDetection/
 
 ## 6. Reproducing Full Research Experiments
 
-Because raw public datasets exceed GitHub's 100 MB file limit (`TREC_05.csv` is 117 MB) and synthetic phishing payloads are kept offline for dual-use safety (excluded via `.gitignore`), full dataset reconstruction requires fetching raw corpora locally first:
+Because the cleaned corpus (`data/processed/balanced_corpus.csv`) and precomputed stylometric matrix (`data/processed/stylo_features.npy`) are already included in this repository, you can re-run experiments and training directly without rebuilding from `data/raw/` (only needed if reconstructing from scratch, where raw files like `TREC_05.csv` exceed GitHub's `100 MB` limit):
 
-1. **Verify Environment & Fetch Raw Assets:**
+1. **Verify Environment & Fetch Optional Raw Assets:**
    ```powershell
-   .\.venv\Scripts\python.exe scripts/download_assets.py
+   .\.venv\Scripts\python.exe scripts/download_assets.py   # NLTK corpora + Zenodo CSVs (optional if using data/processed/)
    .\.venv\Scripts\python.exe scripts/verify_environment.py
    ```
-   Clone [PhishFuzzer](https://github.com/tothrichard/PhishFuzzer) data files into `data/raw/phishfuzzer/` when rebuilding `balanced_corpus.csv` from scratch.
+   *(Optional)* Clone [PhishFuzzer](https://github.com/tothrichard/PhishFuzzer) data files into `data/raw/phishfuzzer/` only if rebuilding `balanced_corpus.csv` from raw sources.
 
-2. **(Optional) Generate Local LLM Rewrites with Ornith 1.5 9B:**
+2. **(Optional) Regenerate Local LLM Rewrites with Ornith 1.5 9B:**
    Start your local OpenAI-compatible server (Atomic Chat / Ollama on port `3240`) with `Ornith-1.5-9B`, then run:
    ```powershell
    .\.venv\Scripts\python.exe scripts/generate_rewrites_ollama.py
    ```
 
-3. **Run All Quantitative Experiments:**
+3. **Run All Quantitative Experiments (~15 min on CPU):**
    ```powershell
    .\.venv\Scripts\python.exe scripts/run_experiments.py
    ```
@@ -261,5 +281,5 @@ Because raw public datasets exceed GitHub's 100 MB file limit (`TREC_05.csv` is 
 
 ## 7. Data Privacy, Licensing & Ethics
 
-- **Excluded Raw/Generated Payloads (`data/raw/` & `data/processed/`)**: Raw Enron/PhishFuzzer email bodies and synthesized Ornith 1.5 9B phishing rewrites are intentionally excluded from Git via `.gitignore` to respect PhishFuzzer research-only terms, protect legacy Enron correspondence privacy, and prevent redistributing dual-use phishing text.
-- **Included Reproducible Artifacts**: Source code, 5-fold group splits (`data/splits/`), aggregated statistics (`outputs/reports/`), charts (`outputs/figures/`), and reusable trained checkpoints (`models/checkpoints/`) are tracked so anyone can audit metrics or test single emails immediately.
+- **Excluded Raw Corpora (`data/raw/`)**: Uncleaned third-party corpora (`TREC_05.csv` at `123 MB`, `TREC_07.csv` at `100 MB`, unmasked Enron/PhishFuzzer dumps) are excluded via `.gitignore` due to GitHub file-size limits and upstream repository separation.
+- **Included Research Artifacts & Academic Containment**: This repository publishes our cleaned, redacted benchmark (`data/processed/balanced_corpus.csv` with URLs/emails/years masked to `[URL]`, `[EMAIL]`, `[YEAR]`), 5-fold group splits (`data/splits/`), precomputed features (`data/processed/stylo_features.npy`), Ornith rewrites (`data/processed/llm_rewrites_ornith_paired.json`), aggregated reports (`outputs/reports/`), figures (`outputs/figures/`), and trained checkpoints (`models/checkpoints/`) strictly for defensive security research, benchmarking, and educational reproducibility.
