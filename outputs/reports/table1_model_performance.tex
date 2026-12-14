@@ -1,0 +1,15 @@
+\begin{table}
+\caption{5-Fold Nested Stratified Group CV Results (Task A: Human vs. LLM Phishing).}
+\label{tab:model_performance}
+\begin{tabular}{lllllll}
+\toprule
+Model Family & Accuracy (%) & Precision (%) & Recall (%) & F1-Score (%) & MCC & ROC-AUC \\
+\midrule
+Naive Bayes & 91.70 ± 1.15 & 92.59 & 90.65 & 91.60 ± 1.23 & 0.8343 & 0.9714 \\
+Logistic Reg. & 96.72 ± 1.02 & 97.31 & 96.10 & 96.70 ± 1.04 & 0.9346 & 0.9933 \\
+Random Forest & 95.38 ± 0.63 & 99.08 & 91.60 & 95.19 ± 0.70 & 0.9102 & 0.9905 \\
+XGBoost & 96.13 ± 0.54 & 98.12 & 94.05 & 96.04 ± 0.57 & 0.9233 & 0.9936 \\
+LightGBM & 96.18 ± 0.47 & 98.53 & 93.75 & 96.08 ± 0.50 & 0.9247 & 0.9942 \\
+\bottomrule
+\end{tabular}
+\end{table}

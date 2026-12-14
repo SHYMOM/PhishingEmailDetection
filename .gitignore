@@ -1,0 +1,59 @@
+# Python virtual environments, bytecode & tool caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Raw corpora (>100 MB GitHub limits, third-party datasets, nested PhishFuzzer repo)
+data/raw/
+
+# Processed email bodies & generated phishing payloads (dual-use containment; see Ethics)
+data/processed/
+
+# Local NLTK download cache (rebuilt automatically via `python scripts/download_assets.py`)
+models/nltk_data/
+
+# Course deliverables, papers, report drafts, proposals, slides, rubrics & media
+Report Draft/
+outputs/paper/
+Research_Proposal*.pdf
+Reference_Verification_Sheet.docx
+Rubric_PerStudent.*
+Viva_and_Complete_Research_Guide.pdf
+Presenter scripts*.docx
+*.docx
+*.pptx
+*.xlsx
+*.pdf
+*.mp4
+
+# Non-pipeline helper scripts for generating report/slide documents
+scripts/build_paper_docx.py
+scripts/build_presentation.py
+
+# LaTeX intermediate build files
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+
+# OS, IDE, and temporary Office lock files
+~$*
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

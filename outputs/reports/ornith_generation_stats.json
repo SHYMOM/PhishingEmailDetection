@@ -1,0 +1,22 @@
+{
+  "model_id": "AtomicChat/Ornith-1.5-9B-AD-Q5_K-Q4_K",
+  "quantization": "Q5_K_M / Q4_K (AD-Q5_K-Q4_K GGUF)",
+  "temperature": 0.7,
+  "attempted_this_run": 460,
+  "final_counts_by_intent": {
+    "phishing": 200,
+    "benign": 200
+  },
+  "total_saved": 400,
+  "rejected_reasons": {
+    "meta_phrase:disclaimer": 12,
+    "too_similar_verbatim": 28,
+    "meta_phrase:i cannot": 1,
+    "meta_phrase:i can't": 6,
+    "meta_phrase:sorry, but": 1,
+    "meta_phrase:i apologize": 1,
+    "invalid_english": 1
+  },
+  "mean_latency_sec": 2.54,
+  "mean_completion_tokens": 169.2
+}

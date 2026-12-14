@@ -1,0 +1,35 @@
+# Research Environment Requirements
+# Project: Explainable Machine-Learning Framework for the Detection and Feature Attribution of LLM-Generated Phishing Emails
+
+# Core scientific computing & tabular data
+numpy>=1.26.0,<3.0.0
+pandas>=2.2.0
+scipy>=1.13.0
+scikit-learn>=1.5.0
+joblib>=1.4.0
+
+# Tree & Ensemble Classifiers
+xgboost>=2.0.0
+lightgbm>=4.3.0
+
+# Explainable AI (XAI) Frameworks
+shap>=0.45.0
+lime>=0.2.0.1
+
+# Natural Language Processing, Stylometry & Sentiment
+spacy>=3.7.0
+nltk>=3.8.1
+vaderSentiment>=3.3.2
+textstat>=0.7.3
+
+# Ranking & Explanation Evaluation Metrics
+rbo>=0.1.3
+
+# Data Handling, Utilities & Visualizations
+requests>=2.31.0
+tqdm>=4.66.0
+python-docx>=1.1.0
+openpyxl>=3.1.0
+tabulate>=0.9.0
+matplotlib>=3.8.0
+seaborn>=0.13.0

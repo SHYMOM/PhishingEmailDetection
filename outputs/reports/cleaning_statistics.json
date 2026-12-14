@@ -1,0 +1,82 @@
+{
+  "phishfuzzer_stats": {
+    "pf_human_benign": {
+      "total_incoming": 910,
+      "exact_duplicates_removed": 2,
+      "near_duplicates_removed": 21,
+      "retained": 887
+    },
+    "pf_human_phishing": {
+      "total_incoming": 971,
+      "exact_duplicates_removed": 20,
+      "near_duplicates_removed": 58,
+      "retained": 893
+    },
+    "pf_gemini_benign": {
+      "total_incoming": 2500,
+      "exact_duplicates_removed": 0,
+      "near_duplicates_removed": 0,
+      "retained": 2500
+    },
+    "pf_gemini_phishing": {
+      "total_incoming": 2500,
+      "exact_duplicates_removed": 0,
+      "near_duplicates_removed": 0,
+      "retained": 2500
+    }
+  },
+  "enron_stats": {
+    "total_incoming": 1124,
+    "exact_duplicates_removed": 2,
+    "near_duplicates_removed": 9,
+    "retained": 1113
+  },
+  "nigerian_stats": {
+    "total_incoming": 589,
+    "exact_duplicates_removed": 4,
+    "near_duplicates_removed": 32,
+    "retained": 553
+  },
+  "nazario_stats": {
+    "total_incoming": 1001,
+    "exact_duplicates_removed": 178,
+    "near_duplicates_removed": 269,
+    "retained": 554
+  },
+  "ornith_benign_stats": {
+    "total_incoming": 200,
+    "exact_duplicates_removed": 0,
+    "near_duplicates_removed": 0,
+    "retained": 200
+  },
+  "ornith_phishing_stats": {
+    "total_incoming": 200,
+    "exact_duplicates_removed": 0,
+    "near_duplicates_removed": 0,
+    "retained": 200
+  },
+  "final_total_rows": 8000,
+  "cell_counts": {
+    "human_benign": 2000,
+    "human_phishing": 2000,
+    "llm_benign": 2000,
+    "llm_phishing": 2000
+  },
+  "generator_by_cell": {
+    "human_benign": {
+      "human": 2000
+    },
+    "human_phishing": {
+      "human": 2000
+    },
+    "llm_benign": {
+      "Gemini_2.5_Flash": 1800,
+      "Ornith_1.5_9B": 200
+    },
+    "llm_phishing": {
+      "Gemini_2.5_Flash": 1800,
+      "Ornith_1.5_9B": 200
+    }
+  },
+  "paired_rows": 5780
+}

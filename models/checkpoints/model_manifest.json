@@ -1,0 +1,236 @@
+{
+  "created_at": "2026-11-28 23:48:36",
+  "corpus_file": "data\\processed\\balanced_corpus.csv",
+  "total_corpus_rows": 8000,
+  "random_seed": 42,
+  "tasks": {
+    "task_a_phishing_authorship": {
+      "n_samples": 4000,
+      "n_features": 525,
+      "label_mapping": {
+        "0": "human_phishing",
+        "1": "llm_phishing"
+      },
+      "vectorizer_file": "models\\checkpoints\\task_a_phishing_authorship\\tfidf_and_features.joblib",
+      "models": {
+        "naive_bayes": {
+          "file": "models\\checkpoints\\task_a_phishing_authorship\\naive_bayes.joblib",
+          "size_kb": 24.4,
+          "sha256": "4d42c2d27037fd9cf68e65f493631c4f88360262e2d5183f27cb534409aaed0f",
+          "best_params": {
+            "clf__alpha": 0.1
+          },
+          "in_sample_sanity_acc": 0.921,
+          "fit_seconds": 3.11
+        },
+        "logistic_regression": {
+          "file": "models\\checkpoints\\task_a_phishing_authorship\\logistic_regression.joblib",
+          "size_kb": 16.6,
+          "sha256": "e905aa64478b17964bedc4ca9f6f3f6c9fb22159d553ff1f9a8525f7e15019aa",
+          "best_params": {
+            "clf__C": 0.1
+          },
+          "in_sample_sanity_acc": 0.9952,
+          "fit_seconds": 2.16
+        },
+        "random_forest": {
+          "file": "models\\checkpoints\\task_a_phishing_authorship\\random_forest.joblib",
+          "size_kb": 985.0,
+          "sha256": "bd8d82c5421a0115fa5a274fc92a720741715b9cc2c24757b8793c7c231bb19b",
+          "best_params": {
+            "clf__max_depth": 16,
+            "clf__n_estimators": 150
+          },
+          "in_sample_sanity_acc": 0.9998,
+          "fit_seconds": 3.6
+        },
+        "xgboost": {
+          "file": "models\\checkpoints\\task_a_phishing_authorship\\xgboost.joblib",
+          "size_kb": 60.6,
+          "sha256": "4cf19a14a423cabaaa8204dd41704cc211607a3ba5202946ef17b849491959bc",
+          "best_params": {
+            "clf__learning_rate": 0.1,
+            "clf__max_depth": 4
+          },
+          "in_sample_sanity_acc": 0.9992,
+          "fit_seconds": 13.59,
+          "native_json": "models\\checkpoints\\task_a_phishing_authorship\\xgboost_native.json"
+        },
+        "lightgbm": {
+          "file": "models\\checkpoints\\task_a_phishing_authorship\\lightgbm.joblib",
+          "size_kb": 219.5,
+          "sha256": "989ae1472ae27cd7ffa95ae2e20328a86ea0d6c519a1ae8f98a6749a26ca205d",
+          "best_params": {
+            "clf__learning_rate": 0.1,
+            "clf__max_depth": 6
+          },
+          "in_sample_sanity_acc": 1.0,
+          "fit_seconds": 7.28,
+          "native_txt": "models\\checkpoints\\task_a_phishing_authorship\\lightgbm_native.txt"
+        }
+      }
+    },
+    "task_c_pooled_authorship": {
+      "n_samples": 8000,
+      "n_features": 525,
+      "label_mapping": {
+        "0": "human",
+        "1": "llm"
+      },
+      "vectorizer_file": "models\\checkpoints\\task_c_pooled_authorship\\tfidf_and_features.joblib",
+      "models": {
+        "naive_bayes": {
+          "file": "models\\checkpoints\\task_c_pooled_authorship\\naive_bayes.joblib",
+          "size_kb": 24.4,
+          "sha256": "f3461be1a3e3aa9fa2947866cdd5bc28e08f85415bb95535a2e24c35eaa94033",
+          "best_params": {},
+          "in_sample_sanity_acc": 0.9044,
+          "fit_seconds": 0.06
+        },
+        "logistic_regression": {
+          "file": "models\\checkpoints\\task_c_pooled_authorship\\logistic_regression.joblib",
+          "size_kb": 16.6,
+          "sha256": "ea4f379b66f0bd987a00098dea6064b9b71093db68330ad610c838801c2c2312",
+          "best_params": {},
+          "in_sample_sanity_acc": 0.9794,
+          "fit_seconds": 0.21
+        },
+        "random_forest": {
+          "file": "models\\checkpoints\\task_c_pooled_authorship\\random_forest.joblib",
+          "size_kb": 2077.7,
+          "sha256": "861781fbba81ae0b2982ab7e78143dfd15f58b8cca6a5f5e6a350c7fcc642275",
+          "best_params": {},
+          "in_sample_sanity_acc": 0.9954,
+          "fit_seconds": 0.77
+        },
+        "xgboost": {
+          "file": "models\\checkpoints\\task_c_pooled_authorship\\xgboost.joblib",
+          "size_kb": 141.3,
+          "sha256": "b220e6b93df45b8dba805d34ccdb33785cf74fe61245122ba0b7c25ec5a9412f",
+          "best_params": {},
+          "in_sample_sanity_acc": 0.9998,
+          "fit_seconds": 3.23,
+          "native_json": "models\\checkpoints\\task_c_pooled_authorship\\xgboost_native.json"
+        },
+        "lightgbm": {
+          "file": "models\\checkpoints\\task_c_pooled_authorship\\lightgbm.joblib",
+          "size_kb": 223.5,
+          "sha256": "8bece19faa583eccccc4df71e5e235382555abb7634bfd21584ae37141c6a594",
+          "best_params": {},
+          "in_sample_sanity_acc": 0.9999,
+          "fit_seconds": 0.93,
+          "native_txt": "models\\checkpoints\\task_c_pooled_authorship\\lightgbm_native.txt"
+        }
+      }
+    },
+    "task_d_intent_detection": {
+      "n_samples": 8000,
+      "n_features": 525,
+      "label_mapping": {
+        "0": "benign",
+        "1": "phishing"
+      },
+      "vectorizer_file": "models\\checkpoints\\task_d_intent_detection\\tfidf_and_features.joblib",
+      "models": {
+        "naive_bayes": {
+          "file": "models\\checkpoints\\task_d_intent_detection\\naive_bayes.joblib",
+          "size_kb": 24.4,
+          "sha256": "3676ab15cbf48a88572999a4484472b5b8525436c5df12f96757b3709de9bf11",
+          "best_params": {},
+          "in_sample_sanity_acc": 0.9286,
+          "fit_seconds": 0.07
+        },
+        "logistic_regression": {
+          "file": "models\\checkpoints\\task_d_intent_detection\\logistic_regression.joblib",
+          "size_kb": 16.6,
+          "sha256": "926439df09f3efa838ae6fe966eb57e6f509c6372885a34e235625fc69e0eba8",
+          "best_params": {},
+          "in_sample_sanity_acc": 0.9969,
+          "fit_seconds": 0.18
+        },
+        "random_forest": {
+          "file": "models\\checkpoints\\task_d_intent_detection\\random_forest.joblib",
+          "size_kb": 1888.6,
+          "sha256": "ed5226f92ccb4fa1e901386e5cd783d1b7b0c5688b684d97951be526f8e48e04",
+          "best_params": {},
+          "in_sample_sanity_acc": 0.9961,
+          "fit_seconds": 0.78
+        },
+        "xgboost": {
+          "file": "models\\checkpoints\\task_d_intent_detection\\xgboost.joblib",
+          "size_kb": 127.3,
+          "sha256": "64b77095d387fffb0c3a8ec9c9800e9fc7a0fbb73130f851422f35d84709d198",
+          "best_params": {},
+          "in_sample_sanity_acc": 0.9999,
+          "fit_seconds": 3.14,
+          "native_json": "models\\checkpoints\\task_d_intent_detection\\xgboost_native.json"
+        },
+        "lightgbm": {
+          "file": "models\\checkpoints\\task_d_intent_detection\\lightgbm.joblib",
+          "size_kb": 212.3,
+          "sha256": "a0c6ea8bd9cd9cbd72e398b2f823e704a2299adec72672c5011f74e68288a249",
+          "best_params": {},
+          "in_sample_sanity_acc": 1.0,
+          "fit_seconds": 0.9,
+          "native_txt": "models\\checkpoints\\task_d_intent_detection\\lightgbm_native.txt"
+        }
+      }
+    },
+    "task_e_four_class_cell": {
+      "n_samples": 8000,
+      "n_features": 525,
+      "label_mapping": {
+        "0": "human_benign",
+        "1": "human_phishing",
+        "2": "llm_benign",
+        "3": "llm_phishing"
+      },
+      "vectorizer_file": "models\\checkpoints\\task_e_four_class_cell\\tfidf_and_features.joblib",
+      "models": {
+        "naive_bayes": {
+          "file": "models\\checkpoints\\task_e_four_class_cell\\naive_bayes.joblib",
+          "size_kb": 39.9,
+          "sha256": "91d7a48fc3830cce2824ccefb9fbe1bc42727f991e6b128b93045279d49b1de4",
+          "best_params": {},
+          "in_sample_sanity_acc": 0.8775,
+          "fit_seconds": 0.06
+        },
+        "logistic_regression": {
+          "file": "models\\checkpoints\\task_e_four_class_cell\\logistic_regression.joblib",
+          "size_kb": 28.4,
+          "sha256": "be612a868e9aa586f11b84494c79c0ccd732b9fb8182b6c2b8b95c5a1f38fba5",
+          "best_params": {},
+          "in_sample_sanity_acc": 0.9979,
+          "fit_seconds": 0.71
+        },
+        "random_forest": {
+          "file": "models\\checkpoints\\task_e_four_class_cell\\random_forest.joblib",
+          "size_kb": 3977.8,
+          "sha256": "a62a56a6cf38775efcb41c95f1815e835521563bed499987ec1b706c781d8a2c",
+          "best_params": {},
+          "in_sample_sanity_acc": 0.9972,
+          "fit_seconds": 0.72
+        },
+        "xgboost": {
+          "file": "models\\checkpoints\\task_e_four_class_cell\\xgboost.joblib",
+          "size_kb": 563.2,
+          "sha256": "6b09c6dad767ebef777af8971915f94128975eb7c2ebdcdee56cf3bc675234d2",
+          "best_params": {},
+          "in_sample_sanity_acc": 0.9999,
+          "fit_seconds": 11.35,
+          "native_json": "models\\checkpoints\\task_e_four_class_cell\\xgboost_native.json"
+        },
+        "lightgbm": {
+          "file": "models\\checkpoints\\task_e_four_class_cell\\lightgbm.joblib",
+          "size_kb": 866.3,
+          "sha256": "0e1032e2d13ac91a9dcbeb564c41fd2ba0dc29301137509bf3495b649fef67ea",
+          "best_params": {},
+          "in_sample_sanity_acc": 0.9999,
+          "fit_seconds": 3.4,
+          "native_txt": "models\\checkpoints\\task_e_four_class_cell\\lightgbm_native.txt"
+        }
+      }
+    }
+  },
+  "total_elapsed_sec": 97.63
+}

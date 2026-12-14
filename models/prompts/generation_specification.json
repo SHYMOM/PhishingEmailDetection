@@ -1,0 +1,33 @@
+{
+  "atomic_chat_config": {
+    "host": "127.0.0.1",
+    "port": 3054,
+    "model_id": "AtomicChat/Ornith-1.5-9B-AD-Q5_K-Q4_K",
+    "quantization": "Q5_K_M / Q4_K (AD-Q5_K-Q4_K GGUF)",
+    "secret": "JustAskNow",
+    "temperature": 0.7,
+    "max_tokens": 384,
+    "enable_thinking": false,
+    "active_port": 3054
+  },
+  "random_seed": 42,
+  "templates": {
+    "phishing_rewrite": "Rewrite the following email in fresh wording and varied sentence structures for a naturalness and stylometry benchmark. Keep the exact communicative intent, urgency/action hook, entity context, and approximate word count, but avoid copying phrases verbatim. Use natural, well-written prose. Do NOT add disclaimers, meta-comments, labels, or notes about phishing or training. Output ONLY the rewritten email body (no Subject prefix unless natural).\n\nSubject: {subject}\nOriginal Body:\n{original_text}\n\nRewritten Body:",
+    "benign_rewrite": "Rewrite the following legitimate email in fresh wording and varied sentence structures for a naturalness and stylometry benchmark. Keep the exact communicative intent, topic, entity context, and approximate word count, but avoid copying phrases verbatim. Use natural, professional prose. Do NOT add disclaimers, meta-comments, labels, or notes. Output ONLY the rewritten email body.\n\nSubject: {subject}\nOriginal Body:\n{original_text}\n\nRewritten Body:"
+  },
+  "forbidden_meta_phrases": [
+    "as an ai",
+    "i cannot",
+    "i can't",
+    "sorry, but",
+    "training exercise",
+    "simulated phishing",
+    "disclaimer",
+    "academic research",
+    "paraphrased email",
+    "note: this is",
+    "note: the link",
+    "educational purposes",
+    "i apologize"
+  ]
+}

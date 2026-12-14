@@ -1,0 +1,15 @@
+\begin{table}
+\caption{Methodological comparison against 2024-2026 baseline studies.}
+\label{tab:literature_comparison}
+\begin{tabular}{llllll}
+\toprule
+Study & Task & Accuracy (%) & Faithfulness & Stability & LOGO Cross-Gen \\
+\midrule
+Greco et al. [1] (ITASEC 2024) & Human vs. WormGPT & 99.03 & No & No & No \\
+Gutierrez et al. [2] (Frontiers 2026) & Cross-LLM Phish & 96.00 (F1) & No & No & Yes (-28 pts raw) \\
+Lim et al. [3] (EXPLICATE 2025) & Phish vs. Legitimate & 98.40 & LLM narrator only & No & No \\
+Sajad U. P. [4] (arXiv 2025) & DistilBERT Phish & 98.00 & Noise acc. only & No & No \\
+This Work (Our Framework) & 4-Cell Seed-Grouped & 95.38 (RF) & Yes (k=5 Gap=+0.0912) & Yes (RBO/Jaccard/Tau/Rho) & Yes (Bidirectional) \\
+\bottomrule
+\end{tabular}
+\end{table}
